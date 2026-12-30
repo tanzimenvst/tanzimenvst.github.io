@@ -113,24 +113,75 @@ function initProjectPopup() {
     popup.style.height = `${windowHeight - navHeight - (margin * 2)}px`;
   }
 
-  // Map existing HTML cards to an array for the sidebar
+  // Map existing HTML cards to an array for the sidebar (including division category)
   const projects = Array.from(projectCards).map((card, index) => {
     const titleElement = card.querySelector('.card-title');
     const title = titleElement ? titleElement.textContent.trim() : `Project ${index + 1}`;
+    const cardWrapper = card.closest('[data-category]');
+    const category = cardWrapper ? cardWrapper.dataset.category : 'other';
     
     return {
       id: index,
       title: title,
+      category: category,
       fileName: title.toLowerCase().replace(/\s+/g, '-') + '.html'
     };
   });
   
-  // RENDER SIDEBAR
-  sidebarList.innerHTML = projects.map(p => `
-    <li class="sidebar-item" data-id="${p.id}" data-file="${p.fileName}">
-    ${p.title}
-    </li>
-  `).join('');
+  // RENDER SIDEBAR GROUPED BY COLLAPSIBLE DIVISION (automatically follows HTML .project-tab order)
+  const tabButtons = Array.from(document.querySelectorAll('.project-tab[data-category]'));
+  const categoryOrder = tabButtons.map(btn => {
+    const fullLabel = btn.querySelector('.tab-label-full');
+    return {
+      key: btn.dataset.category,
+      label: fullLabel ? fullLabel.textContent.trim() : btn.textContent.trim()
+    };
+  });
+
+  // Include any uncategorized / extra categories just in case
+  projects.forEach(p => {
+    if (!categoryOrder.some(c => c.key === p.category)) {
+      categoryOrder.push({ key: p.category, label: p.category });
+    }
+  });
+
+  sidebarList.innerHTML = categoryOrder.map(cat => {
+    const catProjects = projects.filter(p => p.category === cat.key);
+    if (catProjects.length === 0) return '';
+
+    const itemsHtml = catProjects.map(p => `
+      <li class="sidebar-item" data-id="${p.id}" data-file="${p.fileName}" data-category="${p.category}">
+        ${p.title}
+      </li>
+    `).join('');
+
+    return `
+      <li class="sidebar-group" data-category="${cat.key}">
+        <button type="button" class="sidebar-category" aria-expanded="false" data-category="${cat.key}">
+          <span>${cat.label}</span>
+          <i class="bi bi-chevron-down sidebar-chevron"></i>
+        </button>
+        <div class="sidebar-sublist-wrap">
+          <ul class="sidebar-sublist">
+            ${itemsHtml}
+          </ul>
+        </div>
+      </li>
+    `;
+  }).join('');
+
+  // Accordion helper: expand one category and collapse all others
+  function expandSidebarCategory(category) {
+    const groups = sidebarList.querySelectorAll('.sidebar-group');
+    groups.forEach(group => {
+      const isMatch = group.dataset.category === category;
+      group.classList.toggle('expanded', isMatch);
+      const headerBtn = group.querySelector('.sidebar-category');
+      if (headerBtn) {
+        headerBtn.setAttribute('aria-expanded', isMatch ? 'true' : 'false');
+      }
+    });
+  }
 
   // CONTENT LOADER
   async function loadProjectFile(fileName, title) {
@@ -144,7 +195,8 @@ function initProjectPopup() {
       const iframeHtml = `
           <iframe src="./projects/${fileName}"
                   id="projectFrame"
-                  style="width: 100%; opacity: 0; transition: opacity 0.3s ease;" 
+                  scrolling="no"
+                  style="width: 100%; border: 0; display: block; overflow: hidden; opacity: 0; transition: opacity 0.3s ease;" 
                   title="${title}">
           </iframe>`;
       
@@ -154,9 +206,34 @@ function initProjectPopup() {
       
       if (iframe) {
         iframe.onload = function() {
-          // 1. Adjust Height
-          this.style.height = this.contentWindow.document.body.scrollHeight + 'px';
+          // 1. Adjust Height (and keep in sync if iframe content resizes)
+          const syncIframeHeight = () => {
+            try {
+              const doc = this.contentWindow.document;
+              if (doc && doc.body) {
+                const fullHeight = Math.ceil(Math.max(
+                  doc.body.scrollHeight,
+                  doc.body.getBoundingClientRect().height
+                ));
+                this.style.height = fullHeight + 'px';
+              }
+            } catch (err) {
+              // Ignore cross-origin errors
+            }
+          };
+
+          syncIframeHeight();
           this.style.opacity = '1';
+
+          try {
+            const doc = this.contentWindow.document;
+            if (doc && doc.body && typeof ResizeObserver !== 'undefined') {
+              const ro = new ResizeObserver(syncIframeHeight);
+              ro.observe(doc.body);
+            }
+          } catch (err) {
+            // Ignore cross-origin errors
+          }
 
           // 2. Check if this project has a specific alert configured
           if (projectAlerts.hasOwnProperty(title)) {
@@ -207,17 +284,20 @@ function initProjectPopup() {
     const activeItem = sidebarList.querySelector(`[data-id="${id}"]`);
     if (activeItem) {
       activeItem.classList.add('active');
+      expandSidebarCategory(activeItem.dataset.category);
       
       const sidebarContainer = document.querySelector('.project-sidebar');
-      const itemOffset = activeItem.offsetTop;
-      const containerHeight = sidebarContainer.offsetHeight;
-      const itemHeight = activeItem.offsetHeight;
+      setTimeout(() => {
+        const itemOffset = activeItem.offsetTop;
+        const containerHeight = sidebarContainer.offsetHeight;
+        const itemHeight = activeItem.offsetHeight;
 
-      // Center the item in the sidebar if it's out of view
-      sidebarContainer.scrollTo({
-        top: itemOffset - (containerHeight / 2) + (itemHeight / 2),
-        behavior: 'smooth'
-      });
+        // Center the item in the sidebar if it's out of view
+        sidebarContainer.scrollTo({
+          top: itemOffset - (containerHeight / 2) + (itemHeight / 2),
+          behavior: 'smooth'
+        });
+      }, 100);
     }
   }
 
@@ -263,14 +343,28 @@ function initProjectPopup() {
     });
   });
 
-  // Switch Projects via Sidebar
+  // Switch Projects & Toggle Collapsible Categories via Sidebar
   sidebarList.addEventListener('click', (e) => {
+    const categoryBtn = e.target.closest('.sidebar-category');
+    if (categoryBtn) {
+      const group = categoryBtn.closest('.sidebar-group');
+      if (!group) return;
+      const isExpanded = group.classList.contains('expanded');
+      if (isExpanded) {
+        group.classList.remove('expanded');
+        categoryBtn.setAttribute('aria-expanded', 'false');
+      } else {
+        expandSidebarCategory(group.dataset.category);
+      }
+      return;
+    }
+
     const item = e.target.closest('.sidebar-item');
     if (!item) return;
     
     const id = item.dataset.id;
     setActiveSidebarItem(id);
-    loadProjectFile(item.dataset.file, item.innerText);
+    loadProjectFile(item.dataset.file, item.textContent.trim());
   });
 
   // Close Popup
@@ -300,6 +394,73 @@ function initProjectPopup() {
 
 
 
+// Active project division state
+let activeProjectCategory = null;
+
+function initProjectTabs() {
+  const tabs = document.querySelectorAll('.project-tab[data-category]');
+  const gridContainer = document.querySelector('.projects-grid-container');
+  const cardWrappers = document.querySelectorAll('#projects .projects-grid-container > [data-category]');
+  if (tabs.length === 0 || !gridContainer) return;
+
+  let tabSwitchTimer = null;
+
+  function applyCategoryCards(category) {
+    cardWrappers.forEach(wrapper => {
+      const isMatch = wrapper.dataset.category === category;
+      wrapper.classList.toggle('project-hidden', !isMatch);
+    });
+    optimizeProjectCards();
+  }
+
+  function setActiveCategory(category, animate = true) {
+    activeProjectCategory = category;
+
+    tabs.forEach(tab => {
+      const isSelected = tab.dataset.category === category;
+      tab.classList.toggle('active', isSelected);
+      tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+    });
+
+    if (tabSwitchTimer) {
+      clearTimeout(tabSwitchTimer);
+      tabSwitchTimer = null;
+    }
+
+    if (!animate) {
+      gridContainer.classList.remove('is-switching');
+      applyCategoryCards(category);
+      return;
+    }
+
+    // Mirror section-switch transition: fade out (0.5s ease), swap at 300ms, then ease back in
+    gridContainer.classList.add('is-switching');
+
+    tabSwitchTimer = setTimeout(() => {
+      applyCategoryCards(category);
+      requestAnimationFrame(() => {
+        gridContainer.classList.remove('is-switching');
+      });
+      tabSwitchTimer = null;
+    }, 300);
+  }
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const category = tab.dataset.category;
+      if (category !== activeProjectCategory) {
+        setActiveCategory(category, true);
+      }
+    });
+  });
+
+  // Activate the default active tab (or first tab)
+  const initialTab = document.querySelector('.project-tab.active[data-category]') || tabs[0];
+  if (initialTab) {
+    setActiveCategory(initialTab.dataset.category, false);
+  }
+}
+
 // Function for 5 columns at 1500px with square cards
 function optimizeProjectCards() {
   const projectsSection = document.getElementById('projects');
@@ -318,20 +479,36 @@ function optimizeProjectCards() {
   // For 5 columns with gaps
   const cardWidth = (availableWidth - (gap * 4)) / 5;
   
-  // Update grid template for 5 columns
+  const allCards = document.querySelectorAll('#projects .col-sm-6.col-lg-4');
+
+  // Update grid template
   gridContainer.style.gridTemplateColumns = `repeat(5, ${cardWidth}px)`;
   gridContainer.style.gridAutoRows = `${cardWidth}px`; // Square rows
+
+  // Keep tabs position stable on Desktop Snap Mode when switching between 2-row and 1-row divisions
+  if (!isMobile() && !scrollview()) {
+    const categoryCounts = {};
+    allCards.forEach(card => {
+      const cat = card.dataset.category || 'default';
+      categoryCounts[cat] = (categoryCounts[cat] || 0) + 1;
+    });
+    const maxItemsInAnyTab = Math.max(...Object.values(categoryCounts), 1);
+    const maxRows = Math.min(Math.ceil(maxItemsInAnyTab / 5), 2);
+    const minHeight = (maxRows * (cardWidth + 4)) + ((maxRows - 1) * gap) + 20;
+    gridContainer.style.minHeight = `${minHeight}px`;
+  } else {
+    gridContainer.style.minHeight = '';
+  }
   
   // Update individual card widths
-  const cards = document.querySelectorAll('#projects .col-sm-6.col-lg-4');
-  cards.forEach(card => {
+  allCards.forEach(card => {
     card.style.width = `${cardWidth+4}px`;
     card.style.height = `${cardWidth+4}px`;
   });
 
   // Use requestAnimationFrame to ensure the browser has painted the grid first
   requestAnimationFrame(() => {
-    const projectCards = document.querySelectorAll('#projects .card');
+    const projectCards = document.querySelectorAll('#projects .col-sm-6.col-lg-4:not(.project-hidden) .card');
     
     projectCards.forEach(card => {
       const skillsContainer = card.querySelector('.card-skill');
@@ -779,8 +956,8 @@ document.addEventListener('DOMContentLoaded', function() {
   window.addEventListener('resize', positionSections);
   window.addEventListener('resize', adjustTimelineLine);
 
-  // Optimize project cards
-  optimizeProjectCards();
+  // Initialize project division tabs and optimize project cards
+  initProjectTabs();
   
   // Re-optimize on resize
   window.addEventListener('resize', optimizeProjectCards);

@@ -27,7 +27,7 @@
     <div class="container position-relative">
       <!-- Navbar Hero -->
       <div id="navbarBrand">
-        <img src="images/my-logo.png" alt="Tanzim">
+        <img src="images/my-logo.webp" alt="Tanzim">
         <h2 class="navbar-brand fw-bold mb-0">Md. Tanzim Hasan</h2>
       </div>
       <!-- Navbar Items -->
@@ -53,7 +53,7 @@
             <div class="photo-container">
               <div class="photo-border"></div>
               <div class="inner-border"></div>
-              <img id="aboutPhoto" src="images/Tanzim.jpg" class="img-fluid rounded-circle shadow">
+              <img id="aboutPhoto" src="images/Tanzim.webp" class="img-fluid rounded-circle shadow">
             </div>
             <!-- Social Links -->
             <div class="social-container">
@@ -66,7 +66,7 @@
           <!-- Desc Section -->
           <div class="col-md-8 text-center text-md-start mt-4 pt-1">
             <h5 class="text-muted mb-2 d-flex align-items-center about-intro">
-              <img src="images/waving-hand.png" alt="Waving Hand" class="waving-hand-img me-2">Hi, I'm..
+              <img src="images/waving-hand.webp" alt="Waving Hand" class="waving-hand-img me-2">Hi, I'm..
             </h5>
             <h1 class="fw-bold mb-2 shine-text">Md. Tanzim Hasan</h1>
             <!-- <h3 class="text-muted mb-3">Junior GIS Developer</h3> -->
@@ -219,170 +219,209 @@
     <!-- Projects Section -->
     <section id="projects">
       <div class="container-fluid h-100">
-        <div class="row g-4 projects-grid-container h-100">
+        <div class="projects-wrapper">
           <h1 class="section-title">Projects</h1>
-          <!-- Route Tracker -->
-          <div class="col-sm-6 col-lg-4 mt-0">
-            <div class="card shadow-sm">
-              <img src="images/RouteTracker.png" class="card-img-top project-img">
-              <div class="card-body">
-                <div class="card-content">
-                  <h5 class="card-title">Route Tracker</h5>
-                  <p class="card-text">An interactive map tool that allows users to detect shortest travel routes</p>
+
+          <!-- Project Division Tabs (add new tabs here as divisions grow, e.g. Academic Projects) -->
+          <div class="project-tabs" role="tablist" aria-label="Project categories">
+            <button type="button" class="project-tab active" role="tab" aria-selected="true" data-category="personal">
+              <span class="tab-label-full">Personal Projects</span>
+              <span class="tab-label-short">Personal</span>
+            </button>
+            <button type="button" class="project-tab" role="tab" aria-selected="false" data-category="professional">
+              <span class="tab-label-full">Professional Projects</span>
+              <span class="tab-label-short">Professional</span>
+            </button>
+          </div>
+
+          <div class="row g-4 projects-grid-container">
+            <!-- ========== Personal Projects ========== -->
+            <!-- Privault App -->
+            <div class="col-sm-6 col-lg-4 mt-0" data-category="personal">
+              <div class="card shadow-sm">
+                <div class="card-img-top project-img project-img-privault">
+                  <img src="images/Privault-Icon.webp" alt="Privault App" loading="lazy">
                 </div>
-                <div class="card-skill">
-                  <span class="badge bg-secondary">Leaflet</span>
-                  <span class="badge bg-secondary">OSRM API</span>
-                  <span class="badge bg-secondary">Leaflet Routing Machine</span>
+                <div class="card-body">
+                  <div class="card-content">
+                    <h5 class="card-title">Privault App</h5>
+                    <p class="card-text">An offline-first, end-to-end encrypted cross-platform password vault and 2FA authenticator for Android and Windows</p>
+                  </div>
+                  <div class="card-skill">
+                    <span class="badge bg-secondary">Flutter</span>
+                    <span class="badge bg-secondary">Dart</span>
+                    <span class="badge bg-secondary">Kotlin</span>
+                    <span class="badge bg-secondary">AES-256-GCM</span>
+                    <span class="badge bg-secondary">TOTP 2FA</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Route Tracker -->
+            <div class="col-sm-6 col-lg-4 mt-0" data-category="personal">
+              <div class="card shadow-sm">
+                <img src="images/RouteTracker.webp" class="card-img-top project-img" loading="lazy">
+                <div class="card-body">
+                  <div class="card-content">
+                    <h5 class="card-title">Route Tracker</h5>
+                    <p class="card-text">An interactive map tool that allows users to detect shortest travel routes</p>
+                  </div>
+                  <div class="card-skill">
+                    <span class="badge bg-secondary">Leaflet</span>
+                    <span class="badge bg-secondary">OSRM API</span>
+                    <span class="badge bg-secondary">Leaflet Routing Machine</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Currency App -->
+            <div class="col-sm-6 col-lg-4 mt-0" data-category="personal">
+              <div class="card shadow-sm">
+                <img src="images/CurrencyApp.webp" class="card-img-top project-img" loading="lazy">
+                <div class="card-body">
+                  <div class="card-content">
+                    <h5 class="card-title">Currency App</h5>
+                    <p class="card-text">A data visualization application for tracking and comparing global currency exchange rates</p>
+                  </div>
+                  <div class="card-skill">
+                    <span class="badge bg-secondary">Streamlit</span>
+                    <span class="badge bg-secondary">Plotly</span>
+                    <span class="badge bg-secondary">Pandas</span>
+                    <span class="badge bg-secondary">API</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Thesis Hub -->
+            <div class="col-sm-6 col-lg-4 mt-0" data-category="personal">
+              <div class="card shadow-sm">
+                <img src="images/ThesisHub.webp" class="card-img-top project-img" loading="lazy">
+                <div class="card-body">
+                  <div class="card-content">
+                    <h5 class="card-title">Thesis Hub</h5>
+                    <p class="card-text">A central platform for managing and visualizing thesis projects with geospatial data</p>
+                  </div>
+                  <div class="card-skill">
+                    <span class="badge bg-secondary">Flask</span>
+                    <span class="badge bg-secondary">Leaflet</span>
+                    <span class="badge bg-secondary">JavaScript</span>
+                    <span class="badge bg-secondary">PostGIS</span>
+                    <span class="badge bg-secondary">GeoServer</span>
+                    <span class="badge bg-secondary">Supabase</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Expense App -->
+            <div class="col-sm-6 col-lg-4 mt-0" data-category="personal">
+              <div class="card shadow-sm">
+                <img src="images/ExpenseApp.webp" class="card-img-top project-img" loading="lazy">
+                <div class="card-body">
+                  <div class="card-content">
+                    <h5 class="card-title">Expense App</h5>
+                    <p class="card-text">A privacy-focused, offline-first personal finance tracker that stores data locally in the browser</p>
+                  </div>
+                  <div class="card-skill">
+                    <span class="badge bg-secondary">HTML</span>
+                    <span class="badge bg-secondary">CSS</span>
+                    <span class="badge bg-secondary">Bootstrap</span>
+                    <span class="badge bg-secondary">JavaScript</span>
+                    <span class="badge bg-secondary">LocalStorage</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Solar -->
+            <div class="col-sm-6 col-lg-4 mt-0" data-category="personal">
+              <div class="card shadow-sm">
+                <img src="images/RooftopSolarModel.webp" class="card-img-top project-img" loading="lazy">
+                <div class="card-body">
+                  <div class="card-content">
+                    <h5 class="card-title">Rooftop Solar Model</h5>
+                    <p class="card-text">An automated tool that estimates building-level rooftop solar electricity potential</p>
+                  </div>
+                  <div class="card-skill">
+                    <span class="badge bg-secondary">ArcGIS</span>
+                    <span class="badge bg-secondary">ModelBuilder</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Map Content Extractor -->
+            <div class="col-sm-6 col-lg-4 mt-0" data-category="personal">
+              <div class="card shadow-sm">
+                <img src="images/MapContentExtractor.webp" class="card-img-top project-img" loading="lazy">
+                <div class="card-body">
+                  <div class="card-content">
+                    <h5 class="card-title">Map Content Extractor</h5>
+                    <p class="card-text">A tool for extracting specific map content and geospatial features from digital sources</p>
+                  </div>
+                  <div class="card-skill">
+                    <span class="badge bg-secondary">Arcpy</span>
+                    <span class="badge bg-secondary">GeoPandas</span>
+                    <span class="badge bg-secondary">Fiona</span>
+                    <span class="badge bg-secondary">Shapely</span>
+                    <span class="badge bg-secondary">NumPy</span>
+                    <span class="badge bg-secondary">Rasterio</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Code Line Counter -->
+            <div class="col-sm-6 col-lg-4 mt-0" data-category="personal">
+              <div class="card shadow-sm">
+                <img src="images/CodeLineCounter.webp" class="card-img-top project-img" loading="lazy">
+                <div class="card-body">
+                  <div class="card-content">
+                    <h5 class="card-title">Code Line Counter</h5>
+                    <p class="card-text">A developer tool for calculating and analyzing the total lines of code across project files</p>
+                  </div>
+                  <div class="card-skill">
+                    <span class="badge bg-secondary">Python</span>
+                    <span class="badge bg-secondary">Tkinter</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- ========== Professional Projects ========== -->
+            <!-- LZP -->
+            <div class="col-sm-6 col-lg-4 mt-0" data-category="professional">
+              <div class="card shadow-sm">
+                <img src="images/LandZoningGIS.webp" class="card-img-top project-img" loading="lazy">
+                <div class="card-body">
+                  <div class="card-content">
+                    <h5 class="card-title">Land Zoning GIS</h5>
+                    <p class="card-text">GIS workflow from physical maps to an interactive WebGIS platform</p>
+                  </div>
+                  <div class="card-skill">
+                    <span class="badge bg-secondary">ArcGIS</span>
+                    <span class="badge bg-secondary">Spatial Analysis</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- CSV To DEM -->
+            <div class="col-sm-6 col-lg-4 mt-0" data-category="professional">
+              <div class="card shadow-sm">
+                <img src="images/CSVToDEM.webp" class="card-img-top project-img" loading="lazy">
+                <div class="card-body">
+                  <div class="card-content">
+                    <h5 class="card-title">CSV To DEM</h5>
+                    <p class="card-text">A utility to convert bulk raw coordinate data (CSV) into Digital Elevation Models (DEM) for terrain analysis</p>
+                  </div>
+                  <div class="card-skill">
+                    <span class="badge bg-secondary">Arcpy</span>
+                    <span class="badge bg-secondary">GeoPandas</span>
+                    <span class="badge bg-secondary">GDAL</span>
+                    <span class="badge bg-secondary">NumPy</span>
+                    <span class="badge bg-secondary">Rasterio</span>
+                    <span class="badge bg-secondary">Jupyter</span>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-          <!-- Currency App -->
-          <div class="col-sm-6 col-lg-4 mt-0">
-            <div class="card shadow-sm">
-              <img src="images/CurrencyApp.png" class="card-img-top project-img">
-              <div class="card-body">
-                <div class="card-content">
-                  <h5 class="card-title">Currency App</h5>
-                  <p class="card-text">A data visualization application for tracking and comparing global currency exchange rates</p>
-                </div>
-                <div class="card-skill">
-                  <span class="badge bg-secondary">Streamlit</span>
-                  <span class="badge bg-secondary">Plotly</span>
-                  <span class="badge bg-secondary">Pandas</span>
-                  <span class="badge bg-secondary">API</span>
-                </div>
-              </div>
-            </div>
-          </div>
-          <!-- Thesis Hub -->
-          <div class="col-sm-6 col-lg-4 mt-0">
-            <div class="card shadow-sm">
-              <img src="images/ThesisHub.png" class="card-img-top project-img">
-              <div class="card-body">
-                <div class="card-content">
-                  <h5 class="card-title">Thesis Hub</h5>
-                  <p class="card-text">A central platform for managing and visualizing thesis projects with geospatial data</p>
-                </div>
-                <div class="card-skill">
-                  <span class="badge bg-secondary">Flask</span>
-                  <span class="badge bg-secondary">Leaflet</span>
-                  <span class="badge bg-secondary">JavaScript</span>
-                  <span class="badge bg-secondary">PostGIS</span>
-                  <span class="badge bg-secondary">GeoServer</span>
-                  <span class="badge bg-secondary">Supabase</span>
-                </div>
-              </div>
-            </div>
-          </div>
-          <!-- Expense App -->
-          <div class="col-sm-6 col-lg-4 mt-0">
-            <div class="card shadow-sm">
-              <img src="images/ExpenseApp.png" class="card-img-top project-img">
-              <div class="card-body">
-                <div class="card-content">
-                  <h5 class="card-title">Expense App</h5>
-                  <p class="card-text">A privacy-focused, offline-first personal finance tracker that stores data locally in the browser</p>
-                </div>
-                <div class="card-skill">
-                  <span class="badge bg-secondary">HTML</span>
-                  <span class="badge bg-secondary">CSS</span>
-                  <span class="badge bg-secondary">Bootstrap</span>
-                  <span class="badge bg-secondary">JavaScript</span>
-                  <span class="badge bg-secondary">LocalStorage</span>
-                </div>
-              </div>
-            </div>
-          </div>
-          <!-- LZP -->
-          <div class="col-sm-6 col-lg-4 mt-0">
-            <div class="card shadow-sm">
-              <img src="images/LandZoningGIS.png" class="card-img-top project-img">
-              <div class="card-body">
-                <div class="card-content">
-                  <h5 class="card-title">Land Zoning GIS</h5>
-                  <p class="card-text">GIS workflow from physical maps to an interactive WebGIS platform</p>
-                </div>
-                <div class="card-skill">
-                  <span class="badge bg-secondary">ArcGIS</span>
-                  <span class="badge bg-secondary">Spatial Analysis</span>
-                </div>
-              </div>
-            </div>
-          </div>
-          <!-- Solar -->
-          <div class="col-sm-6 col-lg-4 mt-0">
-            <div class="card shadow-sm">
-              <img src="images/RooftopSolarModel.png" class="card-img-top project-img">
-              <div class="card-body">
-                <div class="card-content">
-                  <h5 class="card-title">Rooftop Solar Model</h5>
-                  <p class="card-text">An automated tool that estimates building-level rooftop solar electricity potential</p>
-                </div>
-                <div class="card-skill">
-                  <span class="badge bg-secondary">ArcGIS</span>
-                  <span class="badge bg-secondary">ModelBuilder</span>
-                </div>
-              </div>
-            </div>
-          </div>
-          <!-- CSV To DEM -->
-          <div class="col-sm-6 col-lg-4 mt-0">
-            <div class="card shadow-sm">
-              <img src="images/CSVToDEM.png" class="card-img-top project-img">
-              <div class="card-body">
-                <div class="card-content">
-                  <h5 class="card-title">CSV To DEM</h5>
-                  <p class="card-text">A utility to convert bulk raw coordinate data (CSV) into Digital Elevation Models (DEM) for terrain analysis</p>
-                </div>
-                <div class="card-skill">
-                  <span class="badge bg-secondary">Arcpy</span>
-                  <span class="badge bg-secondary">GeoPandas</span>
-                  <span class="badge bg-secondary">GDAL</span>
-                  <span class="badge bg-secondary">NumPy</span>
-                  <span class="badge bg-secondary">Rasterio</span>
-                  <span class="badge bg-secondary">Jupyter</span>
-                </div>
-              </div>
-            </div>
-          </div>
-          <!-- Map Content Extractor -->
-          <div class="col-sm-6 col-lg-4 mt-0">
-            <div class="card shadow-sm">
-              <img src="images/MapContentExtractor.png" class="card-img-top project-img">
-              <div class="card-body">
-                <div class="card-content">
-                  <h5 class="card-title">Map Content Extractor</h5>
-                  <p class="card-text">A tool for extracting specific map content and geospatial features from digital sources</p>
-                </div>
-                <div class="card-skill">
-                  <span class="badge bg-secondary">Arcpy</span>
-                  <span class="badge bg-secondary">GeoPandas</span>
-                  <span class="badge bg-secondary">Fiona</span>
-                  <span class="badge bg-secondary">Shapely</span>
-                  <span class="badge bg-secondary">NumPy</span>
-                  <span class="badge bg-secondary">Rasterio</span>
-                </div>
-              </div>
-            </div>
-          </div>
-          <!-- Code Line Counter -->
-          <div class="col-sm-6 col-lg-4 mt-0">
-            <div class="card shadow-sm">
-              <img src="images/CodeLineCounter.png" class="card-img-top project-img">
-              <div class="card-body">
-                <div class="card-content">
-                  <h5 class="card-title">Code Line Counter</h5>
-                  <p class="card-text">A developer tool for calculating and analyzing the total lines of code across project files</p>
-                </div>
-                <div class="card-skill">
-                  <span class="badge bg-secondary">Python</span>
-                  <span class="badge bg-secondary">Tkinter</span>
-                </div>
-              </div>
-            </div>
-          </div>          
         </div>
       </div>
     </section>
