@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Tutor</title>
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --surface: #FFFFFF;
+      --surface-soft: #F8FAFC;
+      --surface-elev: #EEF2FF;
+      --border: #DCE5F2;
+      --text: #0F172A;
+      --muted: #5B6B82;
+      --navy: #1E1B4B;
+      --indigo: #4F46E5;
+      --indigo-light: #818CF8;
+      --primary: #4F46E5;
+      --primary-soft: rgba(79, 70, 229, 0.1);
+      --success: #059669;
+      --success-soft: rgba(5, 150, 105, 0.1);
+      --warning: #D97706;
+      --warning-soft: rgba(217, 119, 6, 0.12);
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+
+      /* Studio cinema tokens */
+      --studio-bg: radial-gradient(circle at 50% 42%, #F5F7FF 0%, #E8EEFF 56%, #DCE4FA 100%);
+      --studio-card: #FFFFFF;
+      --studio-border: rgba(30, 27, 75, 0.1);
+      --studio-text: #0F172A;
+      --studio-muted: #5B6B82;
+      --studio-shadow: 0 22px 54px rgba(30, 27, 75, 0.14), 0 4px 14px rgba(30, 27, 75, 0.07);
+
+      /* Dark console & real AI Tutor glass UI tokens */
+      --code-bg: linear-gradient(145deg, #0B1220 0%, #171A38 100%);
+      --app-bg: linear-gradient(135deg, #0F172A 0%, #1E1B4B 100%);
+      --code-border: rgba(129, 140, 248, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      height: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar {
+      display: none;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+
+    /* ==================== TOPBAR HEADING CARD ==================== */
+    .topbar.section-card {
+      background: #ffffff;
+      border: 0;
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-top: 0.5rem;
+      margin-bottom: 0;
+      box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    }
+
+    .topbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--text);
+    }
+
+    .logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: radial-gradient(circle at 50% 45%, #EEF4FF 0%, #DBEAFE 70%, #C7D2FE 100%);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      padding: 4px;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+    }
+
+    .logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      margin: 0;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .brand-sub {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin: 3px 0 0;
+    }
+
+    /* ==================== PAGE SHELL (Matches Portfolio Project Pages) ==================== */
+    .page {
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 12px 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    @media (min-width: 576px) {
+      .page {
+        max-width: 540px;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .page {
+        max-width: 720px;
+      }
+    }
+
+    @media (min-width: 992px) {
+      .page {
+        max-width: 960px;
+      }
+    }
+
+    @media (min-width: 1200px) {
+      .page {
+        max-width: 1140px;
+      }
+    }
+
+    @media (min-width: 1400px) {
+      .page {
+        max-width: 1320px;
+      }
+    }
+
+    @media (max-width: 939px) {
+      .page {
+        max-width: 100%;
+      }
+    }
+
+    section {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 12px;
+    }
+
+    .sec-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-align: center;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      transition: all 0.16s ease;
+    }
+
+    button:hover {
+      border-color: var(--primary);
+    }
+
+    /* =====================================================================
+       SECTION 1: INTERACTIVE SHOWCASE STAGE (ALWAYS PROPORTIONAL)
+       ===================================================================== */
+    .cinema-shell {
+      border-radius: 22px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .cinema-stage {
+      position: relative;
+      width: 100%;
+      background: var(--studio-bg);
+      color: var(--studio-text);
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .cinema-stage::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.78) 0%, transparent 45%),
+        radial-gradient(circle at 82% 85%, rgba(79, 70, 229, 0.08) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .studio-chapter-pill {
+      position: absolute;
+      top: 12px;
+      left: 16px;
+      right: 16px;
+      z-index: 25;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--studio-border);
+      box-shadow: 0 6px 18px rgba(30, 27, 75, 0.08);
+      font-size: clamp(11px, 1.25vw, 12px);
+      color: var(--navy);
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .studio-chapter-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--indigo);
+      box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.16);
+      flex-shrink: 0;
+    }
+
+    .studio-pill-title {
+      font-weight: 800;
+      color: var(--navy);
+      flex-shrink: 0;
+    }
+
+    .studio-pill-sep {
+      width: 1px;
+      height: 13px;
+      background: rgba(30, 27, 75, 0.18);
+      flex-shrink: 0;
+    }
+
+    .studio-pill-sub {
+      font-weight: 500;
+      color: var(--studio-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+
+    .cinema-viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1100 / 566;
+      overflow: hidden;
+    }
+
+    .cinema-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1100px;
+      height: 566px;
+      transform-origin: top left;
+    }
+
+    .scene-root {
+      position: absolute;
+      inset: 58px 34px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+    }
+
+    /* Dark API Console & Real App Window Mockups */
+    .api-console,
+    .app-browser {
+      background: var(--code-bg);
+      border-radius: 18px;
+      border: 1.5px solid var(--code-border);
+      box-shadow: 0 26px 56px rgba(15, 23, 42, 0.28), 0 8px 20px rgba(79, 70, 229, 0.14);
+      overflow: hidden;
+      color: #F8FAFC;
+      display: flex;
+      flex-direction: column;
+      animation: cardSpring 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .app-browser {
+      background: var(--app-bg);
+    }
+
+    .console-bar {
+      padding: 9px 14px;
+      background: rgba(11, 18, 32, 0.9);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #94A3B8;
+    }
+
+    .console-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .console-dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+
+    .endpoint-chip {
+      padding: 3px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 10.5px;
+      color: #CBD5E1;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+
+    .code-block {
+      margin: 0;
+      padding: 12px 14px;
+      border-radius: 11px;
+      background: rgba(0, 0, 0, 0.34);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: #E2E8F0;
+      overflow: hidden;
+      white-space: pre-wrap;
+    }
+
+    /* White Studio Callout Card */
+    .m-card {
+      background: var(--studio-card);
+      border: 1px solid var(--studio-border);
+      border-radius: 20px;
+      padding: 18px 20px;
+      box-shadow: var(--studio-shadow);
+      color: var(--studio-text);
+      animation: cardSpring 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .m-card.delay-1 {
+      animation-delay: 0.14s;
+    }
+
+    .m-label {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--studio-muted);
+      margin-bottom: 8px;
+    }
+
+    .glass-row,
+    .glass-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 11px;
+      padding: 10px 13px;
+      transition: all 0.35s ease;
+    }
+
+    .glass-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .glass-row.active {
+      background: rgba(129, 140, 248, 0.18);
+      border-color: #818CF8;
+      box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.14);
+    }
+
+    .glass-row.ok {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: #34D399;
+    }
+
+    .pill-indigo {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(129, 140, 248, 0.22);
+      color: #C7D2FE;
+      font-size: 10px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pill-green {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.22);
+      color: #6EE7B7;
+      font-size: 10px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pill-amber {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.22);
+      color: #FCD34D;
+      font-size: 10px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .chat-bubble {
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 11.5px;
+      line-height: 1.45;
+      max-width: 92%;
+    }
+
+    .chat-bubble.user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, #4F46E5, #6366F1);
+      color: #FFFFFF;
+      border-bottom-right-radius: 4px;
+    }
+
+    .chat-bubble.ai {
+      align-self: flex-start;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #E2E8F0;
+      border-bottom-left-radius: 4px;
+    }
+
+    /* Animated Voice Waveform */
+    .wave-bars {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      height: 18px;
+    }
+
+    .wave-bars span {
+      width: 3px;
+      border-radius: 99px;
+      background: #10B981;
+      animation: voiceWave 0.9s ease-in-out infinite;
+    }
+
+    .wave-bars span:nth-child(2) {
+      animation-delay: 0.12s;
+    }
+
+    .wave-bars span:nth-child(3) {
+      animation-delay: 0.24s;
+    }
+
+    .wave-bars span:nth-child(4) {
+      animation-delay: 0.36s;
+    }
+
+    .wave-bars span:nth-child(5) {
+      animation-delay: 0.18s;
+    }
+
+    .wave-bars span:nth-child(6) {
+      animation-delay: 0.3s;
+    }
+
+    @keyframes voiceWave {
+
+      0%,
+      100% {
+        height: 5px;
+        opacity: 0.5;
+      }
+
+      50% {
+        height: 17px;
+        opacity: 1;
+      }
+    }
+
+    /* Skill Progress Bars */
+    .skill-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 99px;
+      background: rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+      margin-top: 5px;
+    }
+
+    .skill-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #818CF8, #34D399);
+      transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-step {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-step.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .strike-fade {
+      transition: all 0.45s ease;
+    }
+
+    .strike-fade.stripped {
+      text-decoration: line-through;
+      opacity: 0.32;
+      color: #FCA5A5 !important;
+    }
+
+    @keyframes cardSpring {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.97);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes sweep {
+      from {
+        width: 0%;
+      }
+
+      to {
+        width: 100%;
+      }
+    }
+
+    /* Cinema Bottom Player Bar */
+    .cinema-bar {
+      padding: 14px 18px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cinema-scrub-row {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+    }
+
+    .scrub-seg {
+      height: 5px;
+      border-radius: 99px;
+      background: var(--surface-elev);
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .scrub-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--indigo), var(--success));
+      border-radius: 99px;
+    }
+
+    .scrub-seg.done .scrub-fill {
+      width: 100%;
+    }
+
+    .cinema-tabs-row {
+      display: grid;
+      grid-template-columns: 88px repeat(6, minmax(0, 1fr));
+      gap: 6px;
+      width: 100%;
+      align-items: stretch;
+    }
+
+    .cinema-play-btn {
+      width: 88px;
+      min-width: 88px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      padding: 7px 10px;
+      border-radius: 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--navy);
+      color: #fff;
+      border-color: transparent;
+      text-align: center;
+    }
+
+    .tab-btn {
+      width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      padding: 7px 4px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--surface-soft);
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .tab-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    @media (max-width: 860px) {
+      .cinema-tabs-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .cinema-play-btn {
+        width: 88px;
+        flex: 0 0 88px;
+      }
+
+      .tab-btn {
+        width: auto;
+        flex: 1 1 auto;
+        padding: 7px 10px;
+      }
+    }
+
+    @media (max-width: 575px) {
+      .topbar.section-card {
+        padding: 1rem;
+      }
+
+      .brand-title {
+        font-size: 1.4rem;
+      }
+
+      .brand-sub {
+        font-size: 0.8rem;
+      }
+
+      .sec-title {
+        font-size: 1.15rem;
+      }
+
+      .cinema-bar {
+        padding: 10px 12px;
+        gap: 8px;
+      }
+
+      .studio-chapter-pill {
+        position: relative;
+        top: auto;
+        left: auto;
+        right: auto;
+        margin: 8px 10px 0;
+        border-radius: 12px;
+        padding: 6px 10px;
+        font-size: 11px;
+        white-space: normal;
+        flex-wrap: wrap;
+        gap: 4px 8px;
+      }
+
+      .studio-pill-sep {
+        display: none;
+      }
+
+      .studio-pill-sub {
+        white-space: normal;
+        overflow: visible;
+        text-overflow: clip;
+        flex-basis: 100%;
+        font-size: 11px;
+        line-height: 1.3;
+      }
+
+      .cinema-viewport {
+        aspect-ratio: 1100 / 508;
+      }
+
+      .cinema-canvas {
+        top: calc(-58px * var(--cinema-scale, 0.35));
+      }
+    }
+
+    /* =====================================================================
+       SECTION 2: OVERVIEW & SETUP CARDS
+       ===================================================================== */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .doc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .doc-card h3 {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .doc-card p,
+    .doc-card li {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.6;
+      text-align: justify;
+    }
+
+    .doc-card strong {
+      color: var(--text);
+    }
+
+    .doc-card ul {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .doc-card code {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 12px;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: var(--surface-elev);
+      color: var(--indigo);
+    }
+
+    .tech-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 4px;
+    }
+
+    .tech-pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .tech-pill.accent {
+      background: var(--primary-soft);
+      border-color: rgba(79, 70, 229, 0.3);
+      color: var(--primary);
+    }
+
+    .tech-pill.ok {
+      background: var(--success-soft);
+      border-color: rgba(5, 150, 105, 0.3);
+      color: var(--success);
+    }
+
+    .tech-pill.warn {
+      background: var(--warning-soft);
+      border-color: rgba(217, 119, 6, 0.3);
+      color: var(--warning);
+    }
+
+    .doc-link {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .doc-link:hover {
+      text-decoration: underline;
+    }
+
+    .model-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    .model-table th,
+    .model-table td {
+      text-align: left;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .model-table th {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text);
+      background: var(--surface-soft);
+    }
+
+    .model-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="page">
+
+    <!-- Heading Card (matches other project pages, click disabled) -->
+    <header class="topbar section-card shadow border-0 p-4 mb-4 mt-2">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="logo">
+            <img src="../images/AITutor.webp" alt="AI Tutor" />
+          </div>
+          <div>
+            <h2 class="brand-title">AI Tutor</h2>
+            <p class="brand-sub">Voice &amp; Text AI Tutoring Platform, Built for Local AI (Ollama) &amp; Cloud AI API
+              (Groq)</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 1: INTERACTIVE APP + LOCAL & CLOUD AI WALKTHROUGH             -->
+    <!-- ===================================================================== -->
+    <section id="ai-showcase">
+      <div class="sec-head">
+        <div>
+          <h1 class="sec-title">AI Tutor Across Local Ollama &amp; Cloud AI API</h1>
+        </div>
+      </div>
+
+      <div class="cinema-shell">
+        <div class="cinema-stage" id="cinemaStage">
+          <div class="studio-chapter-pill">
+            <span class="studio-chapter-dot"></span>
+            <span id="cPillText" class="studio-pill-title">01 · Interactive Voice Chat</span>
+            <span class="studio-pill-sep"></span>
+            <span id="cSubtitle" class="studio-pill-sub"></span>
+          </div>
+
+          <div class="cinema-viewport" id="cinemaViewport">
+            <div class="cinema-canvas" id="cinemaCanvas">
+              <div id="sceneRoot" class="scene-root"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cinema-bar">
+          <div id="cScrub" class="cinema-scrub-row"></div>
+          <div id="cTabs" class="cinema-tabs-row"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- SECTION 2: ABOUT AI TUTOR & SETUP OVERVIEW                            -->
+    <!-- ===================================================================== -->
+    <section id="engineering-details">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">About AI Tutor</h2>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <article class="doc-card">
+          <h3>🎓 AI Tutor Platform (Local &amp; Cloud Ready)</h3>
+          <p>
+            <strong>AI Tutor</strong> is a full-stack Flask and SQLite web application where learners practice
+            specialized topics through voice and text conversations, automated 10-message skill evaluations, and an
+            admin AI Tutor Builder wizard. It is engineered to run with either a <strong>self-hosted Local LLM
+              (Ollama)</strong> for 100% offline privacy and $0 API cost, or <strong>Cloud AI APIs (Groq LLMs + Whisper
+              STT)</strong> for sub-second LPU speed, 120B models, and lightweight WSGI cloud deployment.
+          </p>
+        </article>
+
+        <article class="doc-card">
+          <h3>💡 Why I Developed This App</h3>
+          <p>
+            I built AI Tutor to gain practical, end-to-end engineering experience working with both
+            <strong>self-hosted Local AI</strong> and <strong>Cloud AI REST APIs</strong> inside a real application.
+            Instead of stopping at isolated notebooks, I wanted to solve real integration challenges: hosting local
+            weights with Ollama, configuring OpenAI-compatible cloud endpoints, sanitizing reasoning tags
+            (<code>&lt;think&gt;</code>), enforcing strict JSON outputs for automated skill scoring, and chaining
+            speech-to-text with text-to-speech in a responsive web UI.
+          </p>
+        </article>
+      </div>
+
+      <article class="doc-card">
+        <h3>⚖️ Local AI vs. Cloud AI API — Setup Overview</h3>
+        <div class="table-scroll">
+          <table class="model-table">
+            <thead>
+              <tr>
+                <th>Aspect</th>
+                <th>Local AI (Ollama)</th>
+                <th>Cloud AI API (Groq + Whisper)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Inference Endpoint</strong></td>
+                <td><code>http://localhost:11434/api/generate</code></td>
+                <td><code>https://api.groq.com/openai/v1/chat/completions</code></td>
+              </tr>
+              <tr>
+                <td><strong>Model Discovery</strong></td>
+                <td><code>GET /api/tags</code> (installed local weights)</td>
+                <td><code>GET /v1/models</code> (filtered &amp; ranked)</td>
+              </tr>
+              <tr>
+                <td><strong>Models Configured</strong></td>
+                <td><code>qwen3:8b</code>, <code>llama3:8b</code></td>
+                <td><code>openai/gpt-oss-120b</code>, <code>qwen/qwen3.8-27b</code>, <code>openai/gpt-oss-20b</code>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Structured JSON</strong></td>
+                <td><code>"format": "json"</code></td>
+                <td><code>"response_format": {"type": "json_object"}</code></td>
+              </tr>
+              <tr>
+                <td><strong>Voice Pipeline</strong></td>
+                <td>Local WebM transcription &amp; WAV synthesis</td>
+                <td>Groq Whisper (<code>whisper-large-v3-turbo</code>) + <code>gTTS</code> MP3</td>
+              </tr>
+              <tr>
+                <td><strong>Key Strength</strong></td>
+                <td>100% offline privacy, $0 API cost, full local control</td>
+                <td>Sub-second LPU speed, 120B models, WSGI deployable (no GPU)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="doc-card">
+        <h3>🛠️ Technologies &amp; AI Stack Used</h3>
+        <div class="tech-chips">
+          <span class="tech-pill accent">Ollama (Local LLM Setup)</span>
+          <span class="tech-pill accent">Groq Cloud API (OpenAI-Compatible)</span>
+          <span class="tech-pill accent">qwen3:8b / qwen3.8-27b / gpt-oss-120b</span>
+          <span class="tech-pill ok">Groq Whisper STT (whisper-large-v3-turbo)</span>
+          <span class="tech-pill ok">gTTS &amp; MediaRecorder API</span>
+          <span class="tech-pill ok">Structured JSON &amp; Prompt Engineering</span>
+          <span class="tech-pill warn">Python 3.10+ &amp; Flask (WSGI)</span>
+          <span class="tech-pill warn">python-dotenv (.env Auth)</span>
+          <span class="tech-pill">SQLite3 &amp; Werkzeug Security</span>
+          <span class="tech-pill">HTML5 / CSS3 Glassmorphism UI</span>
+        </div>
+      </article>
+
+      <article class="doc-card">
+        <h3>🚀 Source Code &amp; Quick Setup</h3>
+        <p>
+          The Local AI Tutor version (Ollama + Python/Flask) is open-source on GitHub:
+          <a class="doc-link" href="https://github.com/tanzimenvst/Local_AI_Tutor_App" target="_blank"
+            rel="noopener noreferrer">github.com/tanzimenvst/Local_AI_Tutor_App</a>.
+        </p>
+        <ul>
+          <li><strong>1. Run Local AI (Ollama):</strong> Install Ollama, pull a local model (e.g.
+            <code>ollama run qwen3:8b</code>) on <code>localhost:11434</code>, install Python dependencies from
+            <code>requirements.txt</code>, and start with <code>python app.py</code> (or <code>start.bat</code>).
+          </li>
+          <li><strong>2. Cloud AI API Setup (Groq + Whisper):</strong> Configure <code>GROQ_API_KEY</code> and
+            <code>FLASK_SECRET_KEY</code> in <code>.env</code> to route chat completions and Whisper voice
+            transcription through Groq Cloud with WSGI deployment support (<code>wsgi.py</code>).
+          </li>
+        </ul>
+      </article>
+    </section>
+
+  </main>
+
+  <script>
+    let sceneSubTimers = [];
+    function clearSubTimers() {
+      sceneSubTimers.forEach(id => clearTimeout(id));
+      sceneSubTimers = [];
+    }
+
+    const CINEMA_SCENES = [
+      /* SCENE 1: Interactive Voice Chat (General Chat: tutor welcome already shown -> user voice command -> tutor answer) */
+      {
+        tab: '1. Voice Chat',
+        pill: '01 · Interactive Voice Chat',
+        subtitle: 'User types/sends a voice command via mic, and the AI replies with text + voice audio.',
+        html: () => `
+          <div class="app-browser" style="width:635px;height:445px;">
+            <div class="console-bar">
+              <div class="console-dots">
+                <span style="background:#EF4444;"></span>
+                <span style="background:#F59E0B;"></span>
+                <span style="background:#10B981;"></span>
+              </div>
+              <span class="endpoint-chip">ai-tutor.app/chat/1 · General AI Assistant</span>
+              <span id="s1ModePill" class="pill-indigo">Voice Ready</span>
+            </div>
+            <div style="display:grid;grid-template-columns:168px 1fr;flex:1;overflow:hidden;">
+              <div style="padding:14px 11px;border-right:1px solid rgba(255,255,255,0.1);display:flex;flex-direction:column;gap:8px;background:rgba(0,0,0,0.16);">
+                <div style="font-size:10px;font-weight:800;color:#94A3B8;text-transform:uppercase;letter-spacing:0.06em;">Your Tutors</div>
+                <div class="glass-row active" style="padding:8px 10px;flex-direction:column;align-items:flex-start;gap:2px;">
+                  <strong style="font-size:11px;">🌐 General AI</strong>
+                  <span class="mono" style="font-size:9px;color:#C7D2FE;">Active · Voice + Text</span>
+                </div>
+                <div class="glass-row" style="padding:8px 10px;flex-direction:column;align-items:flex-start;gap:2px;">
+                  <strong style="font-size:11px;">🗺️ GIS Tutor</strong>
+                  <span class="mono" style="font-size:9px;color:#94A3B8;">gpt-oss-120b</span>
+                </div>
+                <div class="glass-row" style="padding:8px 10px;flex-direction:column;align-items:flex-start;gap:2px;">
+                  <strong style="font-size:11px;">🗣️ English Coach</strong>
+                  <span class="mono" style="font-size:9px;color:#94A3B8;">qwen3.8-27b</span>
+                </div>
+              </div>
+
+              <div style="padding:14px 16px;display:flex;flex-direction:column;gap:10px;">
+                <!-- First tutor message already visible on load -->
+                <div class="chat-bubble ai">
+                  <div style="font-size:9.5px;color:#A5B4FC;font-weight:700;margin-bottom:3px;">🤖 General AI Assistant</div>
+                  Welcome back! Ask me any question by typing below or holding the mic button to speak.
+                </div>
+
+                <!-- Step 1: User voice command appears -->
+                <div id="s1UserMsg" class="chat-bubble user reveal-step">
+                  <div style="font-size:9.5px;opacity:0.84;margin-bottom:2px;">🎙️ Voice Command (Whisper STT)</div>
+                  What is the difference between a local LLM and a cloud AI API?
+                </div>
+
+                <!-- Step 2: Tutor reply + gTTS voice playback -->
+                <div id="s1AiReply" class="chat-bubble ai reveal-step">
+                  <div style="font-size:9.5px;color:#A5B4FC;font-weight:700;margin-bottom:3px;">🤖 General AI Assistant</div>
+                  A local LLM runs offline on your own hardware for full privacy and zero API cost, while a cloud AI API streams fast responses from large remote models with no local GPU needed.
+                  <div style="margin-top:8px;padding:6px 9px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.3);display:flex;align-items:center;justify-content:space-between;">
+                    <span style="font-size:10px;font-weight:700;color:#6EE7B7;">🔊 gTTS Voice Reply</span>
+                    <div class="wave-bars" style="height:14px;"><span></span><span></span><span></span><span></span><span></span></div>
+                    <span class="mono" style="font-size:9.5px;color:#A7F3D0;">0:09</span>
+                  </div>
+                </div>
+
+                <div style="margin-top:auto;padding:8px 11px;border-radius:10px;background:rgba(0,0,0,0.28);border:1px solid rgba(255,255,255,0.1);display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                  <span id="s1MicTxt" style="font-size:11px;color:#94A3B8;">🎙️ Recording voice command...</span>
+                  <div id="s1MicWave" class="wave-bars" style="height:15px;"><span></span><span></span><span></span><span></span><span></span></div>
+                  <span id="s1HoldBtn" style="padding:4px 10px;border-radius:7px;background:#059669;color:#fff;font-size:10.5px;font-weight:700;">● Listening</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="width:340px;display:flex;flex-direction:column;gap:12px;">
+            <div class="m-card" style="display:flex;flex-direction:column;gap:9px;">
+              <div class="m-label" style="margin:0;">Voice Pipeline</div>
+              <div id="s1p1" style="padding:9px 11px;border-radius:10px;background:#EEF2FF;border:1.5px solid #4F46E5;">
+                <div style="font-size:12px;font-weight:800;color:#1E1B4B;">1. Mic Capture → Whisper STT</div>
+                <div style="font-size:11px;color:#5B6B82;"><span class="mono">MediaRecorder</span> <span class="mono">.webm</span> transcribed via <span class="mono">whisper-large-v3-turbo</span></div>
+              </div>
+              <div id="s1p2" style="padding:9px 11px;border-radius:10px;background:#F8FAFC;border:1.5px solid #DCE5F2;transition:all 0.35s ease;">
+                <div style="font-size:12px;font-weight:800;color:#1E1B4B;">2. Local or Cloud LLM</div>
+                <div style="font-size:11px;color:#5B6B82;">Runs tutor persona &amp; strips <span class="mono">&lt;think&gt;</span> blocks</div>
+              </div>
+              <div id="s1p3" style="padding:9px 11px;border-radius:10px;background:#F8FAFC;border:1.5px solid #DCE5F2;transition:all 0.35s ease;">
+                <div style="font-size:12px;font-weight:800;color:#1E1B4B;">3. Clean Text → gTTS MP3</div>
+                <div style="font-size:11px;color:#5B6B82;">Strips markdown, plays audio &amp; deletes temp file</div>
+              </div>
+            </div>
+          </div>`,
+        onEnter: () => {
+          sceneSubTimers.push(setTimeout(() => {
+            document.getElementById('s1UserMsg')?.classList.add('show');
+            const mt = document.getElementById('s1MicTxt');
+            const mw = document.getElementById('s1MicWave');
+            const hb = document.getElementById('s1HoldBtn');
+            const mp = document.getElementById('s1ModePill');
+            if (mt) mt.textContent = 'Generating tutor answer...';
+            if (mw) { mw.style.opacity = '0'; mw.style.visibility = 'hidden'; }
+            if (hb) { hb.style.background = '#4F46E5'; hb.textContent = '🎙️ Hold'; }
+            if (mp) { mp.textContent = 'Thinking...'; mp.className = 'pill-amber'; }
+            const p2 = document.getElementById('s1p2');
+            if (p2) { p2.style.background = '#EEF2FF'; p2.style.borderColor = '#4F46E5'; }
+          }, 950));
+          sceneSubTimers.push(setTimeout(() => {
+            document.getElementById('s1AiReply')?.classList.add('show');
+            const mt = document.getElementById('s1MicTxt');
+            const mp = document.getElementById('s1ModePill');
+            if (mt) mt.textContent = 'Type a message or hold mic to speak...';
+            if (mp) { mp.textContent = 'Audio Ready ✓'; mp.className = 'pill-green'; }
+            const p3 = document.getElementById('s1p3');
+            if (p3) { p3.style.background = '#ECFDF5'; p3.style.borderColor = '#059669'; }
+          }, 2100));
+        }
+      },
+
+      /* SCENE 2: JSON Scoring (GIS Tutor Q&A -> Right Sidebar Score Updates Live) */
+      {
+        tab: '2. Skill Scoring',
+        pill: '02 · Automated Skill Scoring',
+        subtitle: 'After a Q&A exchange hits message #10, strict JSON evaluation updates the right skill sidebar live.',
+        html: () => `
+          <div class="app-browser" style="width:100%;max-width:1000px;height:445px;">
+            <div class="console-bar">
+              <div class="console-dots">
+                <span style="background:#EF4444;"></span>
+                <span style="background:#F59E0B;"></span>
+                <span style="background:#10B981;"></span>
+              </div>
+              <span class="endpoint-chip">ai-tutor.app/chat/2 · Technical GIS Tutor</span>
+              <span id="s2EvalPill" class="pill-indigo">Message #10 · Evaluating JSON...</span>
+            </div>
+            <div style="display:grid;grid-template-columns:1.25fr 1fr;flex:1;overflow:hidden;">
+              <!-- Left: GIS Tutor Q&A Chat -->
+              <div style="padding:15px 18px;border-right:1px solid rgba(255,255,255,0.1);display:flex;flex-direction:column;gap:10px;">
+                <div style="font-size:11px;font-weight:800;color:#A5B4FC;text-transform:uppercase;letter-spacing:0.06em;">🗺️ Technical GIS Tutor · Q&amp;A</div>
+                <div class="chat-bubble ai">
+                  <div style="font-size:9.5px;color:#A5B4FC;font-weight:700;margin-bottom:2px;">🤖 GIS Tutor</div>
+                  Quiz #10: How do you safely dissolve overlapping cadastral polygons by land-use class in GeoPandas and ensure metric area calculation?
+                </div>
+                <div id="s2UserAns" class="chat-bubble user reveal-step">
+                  First fix invalid geometries with <code style="background:rgba(0,0,0,0.28);padding:1px 5px;border-radius:4px;">buffer(0)</code>, run <code style="background:rgba(0,0,0,0.28);padding:1px 5px;border-radius:4px;">gdf.dissolve(by="land_use")</code>, and reproject to UTM (<code style="background:rgba(0,0,0,0.28);padding:1px 5px;border-radius:4px;">to_crs(epsg=32646)</code>) before calculating area.
+                </div>
+                <div id="s2TutorFb" class="chat-bubble ai reveal-step">
+                  <div style="font-size:9.5px;color:#6EE7B7;font-weight:700;margin-bottom:2px;">✓ Accurate Answer · JSON Evaluator Triggered</div>
+                  Spot on! Projecting to a metric CRS like EPSG:32646 avoids degree distortion and buffer(0) prevents topology errors.
+                </div>
+                <div class="mono" style="margin-top:auto;padding:7px 10px;border-radius:8px;background:rgba(0,0,0,0.3);border:1px solid rgba(255,255,255,0.08);font-size:10px;color:#94A3B8;">
+                  Ollama: format="json" &nbsp;|&nbsp; Groq: response_format={"type":"json_object"}
+                </div>
+              </div>
+
+              <!-- Right: Live Skill Evaluation Sidebar -->
+              <div style="padding:15px 18px;display:flex;flex-direction:column;gap:12px;background:rgba(0,0,0,0.16);">
+                <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,0.1);padding-bottom:8px;">
+                  <strong style="font-size:13px;">📊 Skill Progress</strong>
+                  <span id="s2SideTag" class="pill-amber">Scoring...</span>
+                </div>
+
+                <div class="glass-box" style="display:flex;flex-direction:column;gap:11px;">
+                  <div style="font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#A5B4FC;">Geospatial Python</div>
+                  <div>
+                    <div style="display:flex;justify-content:space-between;font-size:11.5px;">
+                      <span>GeoPandas &amp; Spatial Ops</span>
+                      <strong id="s2v1" class="mono" style="color:#6EE7B7;">64%</strong>
+                    </div>
+                    <div class="skill-track"><div id="s2b1" class="skill-fill" style="width:64%;"></div></div>
+                  </div>
+                  <div>
+                    <div style="display:flex;justify-content:space-between;font-size:11.5px;">
+                      <span>ArcPy Automation</span>
+                      <strong id="s2v2" class="mono" style="color:#6EE7B7;">72%</strong>
+                    </div>
+                    <div class="skill-track"><div id="s2b2" class="skill-fill" style="width:72%;"></div></div>
+                  </div>
+                </div>
+
+                <div class="glass-box" style="display:flex;flex-direction:column;gap:9px;">
+                  <div style="font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#A5B4FC;">GIS Foundations</div>
+                  <div>
+                    <div style="display:flex;justify-content:space-between;font-size:11.5px;">
+                      <span>CRS &amp; Projection Logic</span>
+                      <strong id="s2v3" class="mono" style="color:#6EE7B7;">55%</strong>
+                    </div>
+                    <div class="skill-track"><div id="s2b3" class="skill-fill" style="width:55%;"></div></div>
+                  </div>
+                </div>
+
+                <div id="s2JsonStatus" class="mono" style="margin-top:auto;font-size:10.5px;color:#94A3B8;">
+                  Waiting for message #10 JSON scores...
+                </div>
+              </div>
+            </div>
+          </div>`,
+        onEnter: () => {
+          sceneSubTimers.push(setTimeout(() => {
+            document.getElementById('s2UserAns')?.classList.add('show');
+          }, 550));
+          sceneSubTimers.push(setTimeout(() => {
+            document.getElementById('s2TutorFb')?.classList.add('show');
+          }, 1350));
+          sceneSubTimers.push(setTimeout(() => {
+            [
+              ['s2b1', 's2v1', 78],
+              ['s2b2', 's2v2', 76],
+              ['s2b3', 's2v3', 69]
+            ].forEach(([b, v, score]) => {
+              const bar = document.getElementById(b);
+              const val = document.getElementById(v);
+              if (bar) bar.style.width = score + '%';
+              if (val) val.textContent = score + '% ↑';
+            });
+            const ep = document.getElementById('s2EvalPill');
+            const st = document.getElementById('s2SideTag');
+            const js = document.getElementById('s2JsonStatus');
+            if (ep) { ep.textContent = 'JSON Scores Saved ✓'; ep.className = 'pill-green'; }
+            if (st) { st.textContent = 'Updated ✓'; st.className = 'pill-green'; }
+            if (js) { js.style.color = '#6EE7B7'; js.textContent = '✓ Parsed JSON & persisted updated scores to tutor.db'; }
+          }, 2050));
+        }
+      },
+
+      /* SCENE 3: Setting Up Local AI (Ollama) */
+      {
+        tab: '3. Local Ollama',
+        pill: '03 · Local AI Setup (Ollama)',
+        subtitle: 'Self-hosted local LLM runtime on localhost:11434, dynamic /api/tags discovery & offline /api/generate.',
+        html: () => `
+          <div class="api-console" style="width:580px;height:440px;">
+            <div class="console-bar">
+              <div class="console-dots">
+                <span style="background:#EF4444;"></span>
+                <span style="background:#F59E0B;"></span>
+                <span style="background:#10B981;"></span>
+              </div>
+              <span class="endpoint-chip">http://localhost:11434</span>
+              <span id="s3Status" class="pill-amber">Discovering...</span>
+            </div>
+            <div style="padding:16px 18px;display:flex;flex-direction:column;gap:12px;flex:1;">
+              <div style="font-size:11px;color:#94A3B8;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;">1. Installed Local Models (GET /api/tags)</div>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <div id="s3Model1" class="glass-row">
+                  <span class="mono" style="font-size:12px;font-weight:700;">qwen3:8b</span>
+                  <span style="font-size:11px;color:#94A3B8;">Local Manifest · Offline Weights</span>
+                  <span id="s3Tag1" class="pill-indigo">Installed</span>
+                </div>
+                <div class="glass-row">
+                  <span class="mono" style="font-size:12px;font-weight:700;">llama3:8b / mistral</span>
+                  <span style="font-size:11px;color:#94A3B8;">Auto-listed via /api/tags</span>
+                  <span class="pill-indigo">Supported</span>
+                </div>
+              </div>
+
+              <div style="font-size:11px;color:#94A3B8;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;margin-top:2px;">2. Local Inference Call (POST /api/generate)</div>
+              <pre id="s3Payload" class="code-block mono reveal-step">{
+  "model": "qwen3:8b",
+  "prompt": "&lt;system_prompt&gt; + learner_query",
+  "stream": false,
+  "format": "json"  // structured output mode
+}</pre>
+            </div>
+          </div>
+
+          <div style="width:390px;display:flex;flex-direction:column;gap:14px;">
+            <div class="m-card" style="display:flex;flex-direction:column;gap:10px;">
+              <div class="m-label" style="margin:0;">Local LLM Setup</div>
+              <div style="font-size:18px;font-weight:800;color:#1E1B4B;">💻 Self-Hosted Ollama</div>
+              <div style="font-size:12.5px;color:#5B6B82;line-height:1.5;">
+                Configured Ollama locally with custom model storage and connected Python via <span class="mono">urllib.request</span>, full offline inference with zero API keys.
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:2px;">
+                <span style="padding:4px 10px;border-radius:999px;background:#ECFDF5;color:#059669;font-size:11px;font-weight:700;">✓ 100% Offline Privacy</span>
+                <span style="padding:4px 10px;border-radius:999px;background:#EEF2FF;color:#4F46E5;font-size:11px;font-weight:700;">✓ $0 API Cost</span>
+                <span style="padding:4px 10px;border-radius:999px;background:#FEF3C7;color:#B45309;font-size:11px;font-weight:700;">Local Weights</span>
+              </div>
+            </div>
+            <div class="m-card delay-1" style="display:flex;flex-direction:column;gap:8px;">
+              <div class="m-label" style="margin:0;">Local Runtime Status</div>
+              <div id="s3Resp" style="font-size:12px;color:#5B6B82;font-weight:600;">Connecting to localhost:11434...</div>
+            </div>
+          </div>`,
+        onEnter: () => {
+          sceneSubTimers.push(setTimeout(() => {
+            document.getElementById('s3Model1')?.classList.add('active');
+            document.getElementById('s3Payload')?.classList.add('show');
+            const st = document.getElementById('s3Status');
+            if (st) { st.textContent = 'Running Local'; st.className = 'pill-indigo'; }
+          }, 800));
+          sceneSubTimers.push(setTimeout(() => {
+            const st = document.getElementById('s3Status');
+            const t1 = document.getElementById('s3Tag1');
+            const resp = document.getElementById('s3Resp');
+            if (st) { st.textContent = '200 OK · Offline ✓'; st.className = 'pill-green'; }
+            if (t1) { t1.textContent = 'Active ✓'; t1.className = 'pill-green'; }
+            if (resp) {
+              resp.style.color = '#059669';
+              resp.textContent = '✓ Local qwen3:8b returned response offline via localhost:11434.';
+            }
+          }, 2000));
+        }
+      },
+
+      /* SCENE 4: Cloud AI API Setup (Groq + Output Cleanup) */
+      {
+        tab: '4. Cloud AI API',
+        pill: '04 · Cloud AI API Setup (Groq)',
+        subtitle: 'OpenAI-compatible REST integration with .env Bearer auth, model discovery & <think> tag sanitization.',
+        html: () => `
+          <div style="width:400px;display:flex;flex-direction:column;gap:14px;">
+            <div class="m-card" style="display:flex;flex-direction:column;gap:10px;">
+              <div class="m-label" style="margin:0;">Cloud API Configuration</div>
+              <div style="padding:9px 12px;border-radius:10px;background:#F8FAFC;border:1px solid #DCE5F2;font-size:12px;">
+                <div style="font-size:10px;font-weight:700;color:#5B6B82;">SECURE AUTH (.env + python-dotenv)</div>
+                <div class="mono" style="font-weight:700;color:#4F46E5;margin-top:2px;">Authorization: Bearer gsk_••••••</div>
+              </div>
+              <div style="font-size:12px;color:#5B6B82;line-height:1.5;">
+                Queries <span class="mono">GET /v1/models</span>, filters out audio/guard models, and assigns the ideal cloud model per tutor:
+              </div>
+              <div style="display:flex;flex-direction:column;gap:6px;font-size:11.5px;">
+                <div style="display:flex;justify-content:space-between;"><span>Technical GIS Tutor</span><strong class="mono" style="color:#4F46E5;">gpt-oss-120b</strong></div>
+                <div style="display:flex;justify-content:space-between;"><span>English Fluency Tutor</span><strong class="mono" style="color:#059669;">qwen3.8-27b</strong></div>
+                <div style="display:flex;justify-content:space-between;"><span>General Assistant</span><strong class="mono" style="color:#D97706;">gpt-oss-20b</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="api-console" style="width:570px;height:440px;">
+            <div class="console-bar">
+              <div class="console-dots">
+                <span style="background:#EF4444;"></span>
+                <span style="background:#F59E0B;"></span>
+                <span style="background:#10B981;"></span>
+              </div>
+              <span class="endpoint-chip">api.groq.com/openai/v1/chat/completions</span>
+              <span id="s4Status" class="pill-indigo">POST</span>
+            </div>
+            <div style="padding:16px 18px;display:flex;flex-direction:column;gap:12px;flex:1;">
+              <pre class="code-block mono">{
+  "model": "openai/gpt-oss-120b",
+  "messages": [
+    { "role": "system", "content": system_prompt },
+    { "role": "user",   "content": learner_prompt }
+  ]
+}</pre>
+              <div id="s4CleanCard" class="glass-box reveal-step" style="display:flex;flex-direction:column;gap:6px;flex:1;">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <strong style="font-size:11px;color:#A5B4FC;text-transform:uppercase;">Response Cleanup (_clean_response)</strong>
+                  <span id="s4CleanPill" class="pill-amber">Sanitizing...</span>
+                </div>
+                <pre class="code-block mono" style="flex:1;"><span id="s4Think" class="strike-fade" style="color:#FCD34D;">&lt;think&gt;Verify GeoPandas dissolve syntax &amp; geometry validity...&lt;/think&gt;</span>
+<span style="color:#6EE7B7;font-weight:700;">Use gdf.dissolve(by="land_use") after buffer(0) to keep topology clean.</span></pre>
+              </div>
+            </div>
+          </div>`,
+        onEnter: () => {
+          sceneSubTimers.push(setTimeout(() => {
+            document.getElementById('s4CleanCard')?.classList.add('show');
+            const st = document.getElementById('s4Status');
+            if (st) { st.textContent = '200 OK · 0.4s'; st.className = 'pill-green'; }
+          }, 900));
+          sceneSubTimers.push(setTimeout(() => {
+            document.getElementById('s4Think')?.classList.add('stripped');
+            const cp = document.getElementById('s4CleanPill');
+            if (cp) { cp.textContent = 'Stripped <think> ✓'; cp.className = 'pill-green'; }
+          }, 1900));
+        }
+      },
+
+      /* SCENE 5: Admin AI Tutor Builder Wizard */
+      {
+        tab: '5. Tutor Builder',
+        pill: '05 · Admin AI Tutor Builder Wizard',
+        subtitle: 'Admin wizard calls the LLM to generate custom system prompts & JSON skill rubrics on demand.',
+        html: () => `
+          <div class="m-card" style="width:420px;display:flex;flex-direction:column;gap:12px;">
+            <div class="m-label" style="margin:0;">Admin Wizard Input</div>
+            <div style="padding:10px 12px;border-radius:11px;background:#F8FAFC;border:1px solid #DCE5F2;">
+              <div style="font-size:10px;font-weight:700;color:#5B6B82;">LEARNER GOAL</div>
+              <div style="font-size:13px;font-weight:700;color:#0F172A;margin-top:2px;">Master WebGIS &amp; PostGIS Spatial SQL</div>
+            </div>
+            <div style="padding:10px 12px;border-radius:11px;background:#F8FAFC;border:1px solid #DCE5F2;">
+              <div style="font-size:10px;font-weight:700;color:#5B6B82;">TEACHING APPROACH</div>
+              <div style="font-size:13px;font-weight:700;color:#0F172A;margin-top:2px;">Step-by-step hints + practical debugging</div>
+            </div>
+            <div id="s5Btn" style="padding:11px;border-radius:11px;background:linear-gradient(135deg,#4F46E5,#7C3AED);color:#fff;font-size:12.5px;font-weight:800;text-align:center;">
+              🪄 Synthesizing Prompt &amp; Rubric via LLM...
+            </div>
+          </div>
+
+          <div class="app-browser" style="width:550px;height:440px;">
+            <div class="console-bar">
+              <div class="console-dots">
+                <span style="background:#EF4444;"></span>
+                <span style="background:#F59E0B;"></span>
+                <span style="background:#10B981;"></span>
+              </div>
+              <span class="endpoint-chip">ai-tutor.app/admin · AI Tutor Builder</span>
+              <span id="s5Badge" class="pill-amber">Generating...</span>
+            </div>
+            <div style="padding:18px 20px;display:flex;flex-direction:column;gap:12px;flex:1;">
+              <div id="s5Prompt" class="glass-box reveal-step">
+                <div style="font-size:10.5px;font-weight:800;color:#A5B4FC;text-transform:uppercase;margin-bottom:6px;">Generated System Prompt</div>
+                <div style="font-size:11.5px;color:#E2E8F0;line-height:1.5;">
+                  "You are a senior WebGIS &amp; PostGIS mentor. Guide the learner through ST_Intersects queries, spatial indexing, and Leaflet layer debugging using concise hints before revealing full solutions."
+                </div>
+              </div>
+              <div id="s5Config" class="glass-box reveal-step" style="flex:1;">
+                <div style="font-size:10.5px;font-weight:800;color:#6EE7B7;text-transform:uppercase;margin-bottom:6px;">Generated Skill Rubric (JSON)</div>
+                <pre class="code-block mono" style="font-size:11px;">"target_capabilities": [
+  { "category": "Spatial SQL",
+    "items": ["ST_Intersects", "Spatial Indexes"] },
+  { "category": "WebGIS",
+    "items": ["Leaflet Layers", "GeoServer WMS"] }
+]</pre>
+              </div>
+            </div>
+          </div>`,
+        onEnter: () => {
+          sceneSubTimers.push(setTimeout(() => {
+            document.getElementById('s5Prompt')?.classList.add('show');
+          }, 800));
+          sceneSubTimers.push(setTimeout(() => {
+            document.getElementById('s5Config')?.classList.add('show');
+            const btn = document.getElementById('s5Btn');
+            const badge = document.getElementById('s5Badge');
+            if (btn) { btn.style.background = '#059669'; btn.textContent = '✓ Saved New AI Tutor to SQLite'; }
+            if (badge) { badge.textContent = 'Ready ✓'; badge.className = 'pill-green'; }
+          }, 1850));
+        }
+      },
+
+      /* SCENE 6: Admin Governance (Per-Tutor Model Selection, User Assignment & Access Control) */
+      {
+        tab: '6. Admin & Roles',
+        pill: '06 · Admin Panel: Role & Model Management',
+        subtitle: 'Assign tutors per learner, pick Local or Cloud LLMs per persona, and control user access securely.',
+        html: () => `
+          <div class="app-browser" style="width:940px;height:440px;">
+            <div class="console-bar">
+              <div class="console-dots">
+                <span style="background:#EF4444;"></span>
+                <span style="background:#F59E0B;"></span>
+                <span style="background:#10B981;"></span>
+              </div>
+              <span class="endpoint-chip">ai-tutor.app/admin</span>
+              <span class="pill-green">Werkzeug PBKDF2 Auth</span>
+            </div>
+            <div style="padding:18px 22px;display:flex;flex-direction:column;gap:14px;flex:1;">
+              <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,0.1);padding-bottom:10px;">
+                <div style="display:flex;gap:10px;">
+                  <span style="padding:6px 14px;border-radius:8px;background:rgba(129,140,248,0.18);color:#A5B4FC;font-size:12px;font-weight:700;">Tutors &amp; Models</span>
+                  <span style="padding:6px 14px;border-radius:8px;color:#94A3B8;font-size:12px;font-weight:600;">Users &amp; Assignments</span>
+                  <span style="padding:6px 14px;border-radius:8px;color:#94A3B8;font-size:12px;font-weight:600;">Audio Cleanup</span>
+                </div>
+                <span id="s6StatusPill" class="pill-indigo">Live Config Editor</span>
+              </div>
+
+              <div style="display:grid;grid-template-columns:1.2fr 1.15fr 0.7fr 0.7fr;gap:10px;padding:6px 12px;font-size:10.5px;font-weight:700;color:#94A3B8;text-transform:uppercase;letter-spacing:0.06em;">
+                <span>Tutor Persona</span>
+                <span>Configured Model</span>
+                <span>Learners</span>
+                <span>Status</span>
+              </div>
+
+              <div id="s6Row1" class="glass-row" style="display:grid;grid-template-columns:1.2fr 1.15fr 0.7fr 0.7fr;gap:10px;font-size:12.5px;">
+                <strong>🗺️ Technical GIS Tutor</strong>
+                <span class="mono" style="padding:4px 9px;border-radius:7px;background:rgba(0,0,0,0.3);border:1px solid rgba(129,140,248,0.4);color:#C7D2FE;font-size:11px;width:fit-content;">openai/gpt-oss-120b</span>
+                <span class="pill-indigo" style="width:fit-content;">4 Assigned</span>
+                <span class="pill-green" style="width:fit-content;">Active</span>
+              </div>
+
+              <div class="glass-row" style="display:grid;grid-template-columns:1.2fr 1.15fr 0.7fr 0.7fr;gap:10px;font-size:12.5px;">
+                <strong>🗣️ English Fluency Coach</strong>
+                <span class="mono" style="padding:4px 9px;border-radius:7px;background:rgba(0,0,0,0.3);border:1px solid rgba(16,185,129,0.4);color:#6EE7B7;font-size:11px;width:fit-content;">qwen/qwen3.8-27b</span>
+                <span class="pill-indigo" style="width:fit-content;">6 Assigned</span>
+                <span class="pill-green" style="width:fit-content;">Active</span>
+              </div>
+
+              <div class="glass-row" style="display:grid;grid-template-columns:1.2fr 1.15fr 0.7fr 0.7fr;gap:10px;font-size:12.5px;">
+                <strong>🌐 General AI Assistant</strong>
+                <span class="mono" style="padding:4px 9px;border-radius:7px;background:rgba(0,0,0,0.3);border:1px solid rgba(245,158,11,0.4);color:#FCD34D;font-size:11px;width:fit-content;">qwen3:8b / gpt-oss-20b</span>
+                <span class="pill-indigo" style="width:fit-content;">All Users</span>
+                <span class="pill-green" style="width:fit-content;">General</span>
+              </div>
+            </div>
+          </div>`,
+        onEnter: () => {
+          sceneSubTimers.push(setTimeout(() => {
+            document.getElementById('s6Row1')?.classList.add('active');
+            const sp = document.getElementById('s6StatusPill');
+            if (sp) { sp.textContent = 'Role Access Verified ✓'; sp.className = 'pill-green'; }
+          }, 1100));
+        }
+      }
+    ];
+
+    /* ======================== CINEMA ENGINE ======================== */
+    const sceneRoot = document.getElementById('sceneRoot');
+    const cPillText = document.getElementById('cPillText');
+    const cSubtitle = document.getElementById('cSubtitle');
+    const cScrub = document.getElementById('cScrub');
+    const cTabs = document.getElementById('cTabs');
+
+    let cIdx = 0;
+    let cPlaying = true;
+    const cMs = 5400;
+    let cTimer = null;
+
+    function renderCinema() {
+      clearSubTimers();
+      const s = CINEMA_SCENES[cIdx];
+      cPillText.textContent = s.pill;
+      cSubtitle.textContent = s.subtitle;
+      sceneRoot.innerHTML = s.html();
+
+      if (s.onEnter) s.onEnter();
+
+      cScrub.innerHTML = CINEMA_SCENES.map((_, i) => `
+        <div class="scrub-seg ${i < cIdx ? 'done' : ''}" data-ci="${i}">
+          <div class="scrub-fill" ${i === cIdx ? 'id="activeScrubFill"' : ''}></div>
+        </div>`).join('');
+      cScrub.querySelectorAll('.scrub-seg').forEach(el => {
+        el.onclick = () => { cIdx = Number(el.dataset.ci); renderCinema(); restartCinema(); };
+      });
+
+      const activeFill = document.getElementById('activeScrubFill');
+      if (activeFill) {
+        activeFill.style.animation = 'none';
+        void activeFill.offsetWidth;
+        if (cPlaying) {
+          activeFill.style.animation = `sweep ${cMs}ms linear forwards`;
+        } else {
+          activeFill.style.width = '100%';
+        }
+      }
+
+      cTabs.innerHTML = `
+        <button id="cPlay" class="cinema-play-btn">${cPlaying ? '❚❚ Pause' : '▶ Play'}</button>
+        ${CINEMA_SCENES.map((item, i) =>
+        `<button class="tab-btn ${i === cIdx ? 'active' : ''}" data-ci="${i}">${item.tab}</button>`
+      ).join('')}
+      `;
+      document.getElementById('cPlay').onclick = () => {
+        cPlaying = !cPlaying;
+        renderCinema();
+        restartCinema();
+      };
+      cTabs.querySelectorAll('.tab-btn').forEach(b => {
+        b.onclick = () => { cIdx = Number(b.dataset.ci); renderCinema(); restartCinema(); };
+      });
+    }
+
+    function restartCinema() {
+      clearInterval(cTimer);
+      if (cPlaying) {
+        cTimer = setInterval(() => {
+          cIdx = (cIdx + 1) % CINEMA_SCENES.length;
+          renderCinema();
+        }, cMs);
+      }
+    }
+
+    const cinemaViewportEl = document.getElementById('cinemaViewport');
+    const cinemaCanvasEl = document.getElementById('cinemaCanvas');
+    let currentCinemaScale = 1;
+    function syncCinemaScale() {
+      if (!cinemaViewportEl || !cinemaCanvasEl) return;
+      currentCinemaScale = cinemaViewportEl.clientWidth / 1100;
+      cinemaCanvasEl.style.transform = `scale(${currentCinemaScale})`;
+      cinemaCanvasEl.style.setProperty('--cinema-scale', currentCinemaScale);
+    }
+    syncCinemaScale();
+    window.addEventListener('resize', syncCinemaScale);
+    if (typeof ResizeObserver !== 'undefined' && cinemaViewportEl) {
+      new ResizeObserver(syncCinemaScale).observe(cinemaViewportEl);
+    }
+
+    renderCinema();
+    restartCinema();
+  </script>
+</body>
+
+</html>

@@ -934,6 +934,22 @@ h3 {
   display: block;
 }
 
+.project-img-aitutor {
+  background: radial-gradient(circle at 50% 45%, #f0f5ff 0%, #e0e7ff 65%, #c7d2fe 100%);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+
+.project-img-aitutor img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
 /* Card body */
 #projects .card-body {
   position: absolute;
